@@ -339,6 +339,7 @@ export const DEFAULT_SETTINGS: NotebookNavigatorSettings = {
     calendarLocale: 'system-default',
     calendarWeekendDays: 'sat-sun',
     calendarHighlightToday: true,
+    calendarHighlightActiveDailyNote: true,
     calendarShowFeatureImage: true,
     calendarShowWeekNumber: false,
     calendarShowQuarter: false,

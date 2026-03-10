@@ -25,6 +25,7 @@ import { isWeekendDay } from './calendarUtils';
 import type { CalendarDay, CalendarHoverTooltipData, CalendarWeek } from './types';
 
 interface CalendarGridProps {
+    activeFilePath: string | null;
     showWeekNumbers: boolean;
     weekdays: string[];
     weekStartsOn: number;
@@ -53,6 +54,7 @@ interface CalendarGridProps {
 }
 
 export const CalendarGrid = React.memo(function CalendarGrid({
+    activeFilePath,
     showWeekNumbers,
     weekdays,
     weekStartsOn,
@@ -137,6 +139,7 @@ export const CalendarGrid = React.memo(function CalendarGrid({
                             {week.days.map((day, dayIndex) => {
                                 const dayNumber = day.date.date();
                                 const hasDailyNote = Boolean(day.file);
+                                const isDailyNoteActive = hasDailyNote && day.file?.path === activeFilePath;
                                 const dayUnfinishedTaskCount = hasDailyNote ? (unfinishedTaskCountByIso.get(day.iso) ?? 0) : 0;
                                 const hasUnfinishedTasks = dayUnfinishedTaskCount > 0;
                                 const featureImageUrl = featureImageUrls[day.iso] ?? null;
@@ -180,6 +183,7 @@ export const CalendarGrid = React.memo(function CalendarGrid({
                                     'nn-navigation-calendar-day',
                                     day.inMonth ? 'is-in-month' : 'is-outside-month',
                                     isToday ? 'is-today' : '',
+                                    isDailyNoteActive ? 'is-daily-note-active' : '',
                                     isWeekend ? 'is-weekend' : 'is-weekday',
                                     hasDailyNote ? 'has-daily-note' : '',
                                     hasUnfinishedTasks ? 'has-unfinished-tasks' : '',

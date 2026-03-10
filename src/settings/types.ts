@@ -499,6 +499,7 @@ export interface NotebookNavigatorSettings {
     calendarLocale: string;
     calendarWeekendDays: CalendarWeekendDays;
     calendarHighlightToday: boolean;
+    calendarHighlightActiveDailyNote: boolean;
     calendarShowFeatureImage: boolean;
     calendarShowWeekNumber: boolean;
     calendarShowQuarter: boolean;

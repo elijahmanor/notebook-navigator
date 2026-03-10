@@ -168,6 +168,19 @@ export function renderCalendarTab(context: SettingsTabContext): void {
     appearanceGroup
         .addSetting(setting => {
             setting
+                .setName(strings.settings.items.calendarHighlightActiveDailyNote.name)
+                .setDesc(strings.settings.items.calendarHighlightActiveDailyNote.desc);
+        })
+        .addToggle(toggle =>
+            toggle.setValue(plugin.settings.calendarHighlightActiveDailyNote).onChange(async value => {
+                plugin.settings.calendarHighlightActiveDailyNote = value;
+                await plugin.saveSettingsAndUpdate();
+            })
+        );
+
+    appearanceGroup
+        .addSetting(setting => {
+            setting
                 .setName(strings.settings.items.calendarShowFeatureImage.name)
                 .setDesc(strings.settings.items.calendarShowFeatureImage.desc);
         })

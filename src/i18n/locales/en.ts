@@ -1192,6 +1192,10 @@ export const STRINGS_EN = {
                 name: "Highlight today's date",
                 desc: "Highlight today's date with a background color and bold text."
             },
+            calendarHighlightActiveDailyNote: {
+                name: 'Highlight the active daily note',
+                desc: 'Highlight the date of an active focused daily note.'
+            },
             calendarShowFeatureImage: {
                 name: 'Show feature image',
                 desc: 'Display feature images for notes in the calendar.'

@@ -83,6 +83,7 @@ export function Calendar({
     const momentApi = getMomentApi();
     const [cursorDate, setCursorDate] = useState<MomentInstance | null>(() => (momentApi ? momentApi().startOf('day') : null));
     const todayIso = useLocalDayKey();
+    const [activeFilePath, setActiveFilePath] = useState<string | null>(() => app.workspace.getActiveFile()?.path ?? null);
 
     const [vaultVersion, setVaultVersion] = useState(0);
     const [featureImageVersion, setFeatureImageVersion] = useState(0);
@@ -187,6 +188,13 @@ export function Calendar({
             }
         };
     }, [app.vault, scheduleVaultVersionUpdate, shouldTrackCalendarVaultChange]);
+
+    useEffect(() => {
+        const ref = app.workspace.on('active-leaf-change', () => {
+            setActiveFilePath(app.workspace.getActiveFile()?.path ?? null);
+        });
+        return () => app.workspace.offref(ref);
+    }, [app.workspace]);
 
     useEffect(() => {
         if (!db) {
@@ -703,6 +711,7 @@ export function Calendar({
 
     const showWeekNumbers = settings.calendarShowWeekNumber;
     const highlightToday = settings.calendarHighlightToday;
+    const highlightDailyNote = settings.calendarHighlightActiveDailyNote;
     const showYearInHeader = !isRightSidebar || !showYearCalendar;
     const useRightSidebarYearCalendarHeaderLayout = isRightSidebar && showYearCalendar;
     const useSplitHeaderLayout = !useRightSidebarYearCalendarHeaderLayout;
@@ -1007,6 +1016,7 @@ export function Calendar({
                 role="group"
                 aria-labelledby={calendarLabelId}
                 data-highlight-today={highlightToday ? 'true' : undefined}
+                data-highlight-dailynote={highlightDailyNote ? 'true' : undefined}
                 data-weeknumbers={showWeekNumbers ? 'true' : undefined}
                 data-compact-header={useRightSidebarYearCalendarHeaderLayout ? 'true' : undefined}
                 data-split-header={useSplitHeaderLayout ? 'true' : undefined}
@@ -1037,6 +1047,7 @@ export function Calendar({
                 />
 
                 <CalendarGrid
+                    activeFilePath={activeFilePath}
                     showWeekNumbers={showWeekNumbers}
                     weekdays={weekdays}
                     weekStartsOn={weekStartsOn}

@@ -3230,6 +3230,12 @@ body {
     z-index: 0;
 }
 
+/* Subtle inset ring to indicate the active daily note */
+.nn-navigation-calendar[data-highlight-dailynote='true']
+    .nn-navigation-calendar-day.is-daily-note-active:not(.has-feature-image):not(.has-feature-image-key) {
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--nn-theme-foreground) 25%, transparent) !important;
+}
+
 .nn-navigation-calendar-day.has-daily-note:not(.has-feature-image):not(.has-feature-image-key)::after {
     content: '';
     position: absolute;
